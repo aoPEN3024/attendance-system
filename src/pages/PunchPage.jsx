@@ -45,10 +45,18 @@ export default function PunchPage() {
     const timer = setInterval(() => setCurrentTime(nowTime()), 1000);
     loadTodayData();
     loadSites();
-    return () => clearInterval(timer);
+    // アプリに戻ってきた/タブ表示時に最新状態を取り直す（退勤ボタンが無効のまま固定されるのを防ぐ）
+    const onVisible = () => { if (document.visibilityState === 'visible') loadTodayData(); };
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('focus', onVisible);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('focus', onVisible);
+    };
   }, []);
 
-  const loadTodayData = async () => {
+  const loadTodayData = async (retries = 2) => {
     try {
       const data = await api.today(today());
       if (data.workMinutes) {
@@ -74,6 +82,11 @@ export default function PunchPage() {
       }
     } catch (err) {
       console.log('今日のデータ取得エラー:', err.message);
+      // 取得失敗時は自動で数回リトライ（GASの応答遅延対策。退勤ボタンが押せない主因）
+      if (retries > 0) {
+        await new Promise(r => setTimeout(r, 1200));
+        return loadTodayData(retries - 1);
+      }
     }
   };
 
