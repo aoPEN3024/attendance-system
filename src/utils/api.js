@@ -144,6 +144,9 @@ export const api = {
   adminSiteDelete: (siteId) =>
     gasRequest({ action: 'admin/site/delete', siteId }),
 
+  adminSiteReorder: (orderedIds) =>
+    gasRequest({ action: 'admin/site/reorder', orderedIds: JSON.stringify(orderedIds) }),
+
   payslipUpload: (targetEmployeeId) =>
     gasRequest({ action: 'payslip/upload', targetEmployeeId }),
 

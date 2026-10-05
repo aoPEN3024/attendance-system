@@ -165,7 +165,7 @@ export default function AdminPage() {
       { siteId: row.site2Id || '', days: minToDays(row.site2Min) },
       { siteId: row.site3Id || '', days: minToDays(row.site3Min) },
     ]);
-    setMemo('');
+    setMemo(row.remark || '');
     setMessage('');
     setView('edit');
   };
@@ -352,8 +352,8 @@ export default function AdminPage() {
               </button>
             ))}
           </div>
-          <div style={s.flabel}>編集メモ（社内記録用）</div>
-          <textarea value={memo} onChange={e => setMemo(e.target.value)} placeholder="例：本人からの申告により修正" style={s.textarea} rows={2} />
+          <div style={s.flabel}>備考（従業員と共有）</div>
+          <textarea value={memo} onChange={e => setMemo(e.target.value)} placeholder="例：本人からの申告により修正／社内記録" style={s.textarea} rows={2} />
           {message && <div style={{ fontSize: 13, padding: '8px 12px', borderRadius: 8, marginBottom: 12, background: message.startsWith('エラー') ? '#FCEBEB' : '#E6F7EE', color: message.startsWith('エラー') ? '#A32D2D' : '#1A7A4A' }}>{message}</div>}
           <button onClick={handleAdminEdit} style={s.saveBtn}>保存する</button>
           <button onClick={() => setView('detail')} style={s.cancelBtn}>キャンセル</button>
