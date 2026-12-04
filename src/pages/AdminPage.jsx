@@ -170,6 +170,19 @@ export default function AdminPage() {
     setView('edit');
   };
 
+  const handleAdminLeave = async () => {
+    if (!window.confirm(`${formatDateJp(editRow.date)} を有給（全休）にします。よろしいですか？`)) return;
+    setMessage('');
+    try {
+      const res = await api.adminLeaveEntry(selectedEmp.employeeId, editRow.date);
+      setMessage(res?.message || '有給を登録しました');
+      await loadEmpDetail(selectedEmp);
+      setTimeout(() => { setView('detail'); setMessage(''); }, 1400);
+    } catch (err) {
+      setMessage('エラー: ' + err.message);
+    }
+  };
+
   const handleAdminEdit = async () => {
     setMessage('');
     try {
@@ -357,6 +370,10 @@ export default function AdminPage() {
           {message && <div style={{ fontSize: 13, padding: '8px 12px', borderRadius: 8, marginBottom: 12, background: message.startsWith('エラー') ? '#FCEBEB' : '#E6F7EE', color: message.startsWith('エラー') ? '#A32D2D' : '#1A7A4A' }}>{message}</div>}
           <button onClick={handleAdminEdit} style={s.saveBtn}>保存する</button>
           <button onClick={() => setView('detail')} style={s.cancelBtn}>キャンセル</button>
+          <div style={{ borderTop: '0.5px solid #eee', margin: '16px 0 12px' }} />
+          <div style={s.flabel}>有給（代理入力）</div>
+          <div style={{ fontSize: 11, color: '#888', marginBottom: 8 }}>この日を全休の有給にします（有給残から1日消化）。</div>
+          <button onClick={handleAdminLeave} style={{ width: '100%', padding: '12px', fontSize: 14, fontWeight: 500, background: '#FFF4E5', color: '#A05A00', border: '1.5px solid #F0C879', borderRadius: 10, cursor: 'pointer' }}>この日を有給にする（全休）</button>
         </div>
       </div>
     </div>
