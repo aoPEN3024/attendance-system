@@ -71,6 +71,9 @@ export const api = {
   leaveGrant: (targetEmployeeId, days, note, grantAll = false) =>
     gasRequest({ action: 'admin/leave/grant', targetEmployeeId, days, note, grantAll }),
 
+  adminLeaveEntry: (targetEmployeeId, date) =>
+    gasRequest({ action: 'admin/leave/entry', targetEmployeeId, date }),
+
   adminEmployeesMonthly: (yearMonth) =>
     gasRequest({ action: 'admin/employees/monthly', yearMonth }),
 
